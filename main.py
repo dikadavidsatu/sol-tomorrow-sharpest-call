@@ -23,11 +23,15 @@ CALL = (
 
 
 def main() -> None:
+    # The gate allows 1-160 UTF-8 chars, not only whitespace, one sentence.
+    call = CALL.strip()
+    assert call and len(call) <= 160, f"entry is {len(call)} chars, gate allows 1-160"
+    assert call.endswith(".") and ". " not in call, "entry must be one sentence"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(CALL)
+        fh.write(call)
     print(CALL)
     print(f"wrote {len(CALL)} chars to {path}")
 
